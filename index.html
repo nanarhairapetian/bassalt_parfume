@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#1B120B" />
+<title>BASSALT N°3 — Eau de Parfum · 50ml</title>
+<meta name="description" content="BASSALT N°3 — a raw, architectural men's niche fragrance. Forged in volcanic stone, tempered by coastal dusk. 22% extrait-grade concentration." />
+
+<!-- ============ GOOGLE FONTS ============ -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* ==========================================================================
+   BASSALT N°3 — Editorial E-Commerce Landing Page
+   Aesthetic: minimalist niche luxury, warm dark-brown stone + twilight amber
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS
+   -------------------------------------------------------------------------- */
+:root{
+  /* Palette — shifted from obsidian to deep espresso brown */
+  --obsidian:#1B120B;                     /* Deep Chocolate / Espresso Brown */
+  --charcoal:#261A12;                     /* Elevated Warm Umber */
+  --hairline:rgba(245,240,235,.12);
+  --hairline-strong:rgba(245,240,235,.30);
+  --alabaster:#F5F0EB;
+  --ash:#A59A8C;
+  --amber:#D96B27;
+
+  /* Type */
+  --font-display:'Cormorant Garamond','Times New Roman',serif;
+  --font-ui:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+
+  /* Rhythm */
+  --ease:cubic-bezier(.22,1,.36,1);
+  --gutter:clamp(1.25rem,4vw,3.5rem);
+  --section-y:clamp(4.5rem,10vw,8.5rem);
+  --nav-h:74px;
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET & BASE
+   -------------------------------------------------------------------------- */
+*,*::before,*::after{box-sizing:border-box}
+
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  background:var(--obsidian);
+  color:var(--alabaster);
+  font-family:var(--font-ui);
+  font-weight:300;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{margin:0;padding:0;list-style:none}
+::selection{background:var(--amber);color:#1B120B}
+
+/* Offset anchor targets for the fixed nav */
+section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
+
+/* Film-grain overlay for raw volcanic texture */
+.grain{
+  position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+   3. LAYOUT PRIMITIVES
+   -------------------------------------------------------------------------- */
+.wrap{
+  width:100%;
+  max-width:1360px;
+  margin-inline:auto;
+  padding-inline:var(--gutter);
+}
+
+.section{padding-block:var(--section-y)}
+
+/* Micro eyebrow / section index labels */
+.eyebrow{
+  font-family:var(--font-ui);
+  font-size:.66rem;
+  font-weight:500;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ash);
+  line-height:1;
+}
+.eyebrow .idx{color:var(--amber);margin-right:.55em}
+.eyebrow .rule{
+  display:inline-block;width:26px;height:1px;background:var(--hairline-strong);
+  vertical-align:middle;margin-right:.85em;
+}
+
+/* Display headings */
+.h2{
+  font-family:var(--font-display);
+  font-weight:300;
+  font-size:clamp(2.1rem,5vw,3.9rem);
+  line-height:1.06;
+  letter-spacing:-.02em;
+  color:var(--alabaster);
+}
+.h2 em{font-style:italic;font-weight:300}
+
+/* Editorial body copy */
+.copy{
+  font-size:clamp(.94rem,1.05vw,1.02rem);
+  font-weight:300;
+  line-height:1.85;
+  color:var(--ash);
+  max-width:46ch;
+}
+.copy strong{color:var(--alabaster);font-weight:500}
+
+/* --------------------------------------------------------------------------
+   4. BUTTONS
+   -------------------------------------------------------------------------- */
+.btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.6rem;
+  padding:1.05rem 2rem;
+  border:1px solid var(--hairline-strong);
+  border-radius:2px;
+  font-family:var(--font-ui);
+  font-size:.68rem;
+  font-weight:500;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--alabaster);
+  background:transparent;
+  cursor:pointer;
+  overflow:hidden;
+  isolation:isolate;
+  transition:color .55s var(--ease),border-color .55s var(--ease);
+  -webkit-tap-highlight-color:transparent;
+}
+/* Sliding fill layer */
+.btn::before{
+  content:'';
+  position:absolute;inset:0;z-index:-1;
+  background:var(--alabaster);
+  transform:scaleY(0);
+  transform-origin:bottom;
+  transition:transform .55s var(--ease);
+}
+.btn:hover::before,
+.btn:focus-visible::before{transform:scaleY(1)}
+.btn:hover,
+.btn:focus-visible{color:var(--obsidian);border-color:var(--alabaster)}
+
+/* Amber variant — used for the primary commerce action */
+.btn--amber{
+  border-color:var(--amber);
+  color:var(--amber);
+}
+.btn--amber::before{background:var(--amber)}
+.btn--amber:hover,
+.btn--amber:focus-visible{color:var(--obsidian);border-color:var(--amber)}
+
+.btn--full{width:100%}
+.btn--nav{padding:.72rem 1.15rem;font-size:.62rem;letter-spacing:.16em}
+
+.btn:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* --------------------------------------------------------------------------
+   5. STICKY GLASSMORPHISM NAVIGATION
+   -------------------------------------------------------------------------- */
+.nav{
+  position:fixed;
+  inset:0 0 auto 0;
+  z-index:100;
+  background:rgba(27,18,11,.55);
+  backdrop-filter:blur(12px) saturate(150%);
+  -webkit-backdrop-filter:blur(12px) saturate(150%);
+  border-bottom:1px solid var(--hairline);
+  transition:background .5s var(--ease);
+}
+.nav.is-scrolled{background:rgba(27,18,11,.86)}
+
+.nav__inner{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:1rem;
+  height:var(--nav-h);
+}
+
+.nav__brand{
+  justify-self:start;
+  font-family:var(--font-display);
+  font-size:1.02rem;
+  font-weight:500;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  line-height:1;
+  color:var(--alabaster);
+  transition:color .4s var(--ease);
+}
+.nav__brand:hover{color:var(--amber)}
+
+.nav__links{
+  justify-self:center;
+  display:flex;
+  gap:clamp(1.4rem,3vw,2.75rem);
+}
+.nav__link{
+  position:relative;
+  padding:.45rem 0;
+  font-size:.66rem;
+  font-weight:500;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ash);
+  transition:color .4s var(--ease);
+}
+.nav__link::after{
+  content:'';
+  position:absolute;left:0;bottom:0;
+  width:100%;height:1px;
+  background:var(--amber);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .5s var(--ease);
+}
+.nav__link:hover{color:var(--alabaster)}
+.nav__link:hover::after{transform:scaleX(1)}
+
+.nav__cta{justify-self:end}
+
+/* --------------------------------------------------------------------------
+   6. HERO — full-bleed editorial
+   -------------------------------------------------------------------------- */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  padding-top:var(--nav-h);
+  padding-bottom:clamp(4rem,10vh,6rem);
+}
+
+/* Oversized media layer gives the parallax headroom */
+.hero__media{
+  position:absolute;
+  inset:-12% 0;
+  will-change:transform;
+}
+.hero__media img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center 45%;
+  will-change:transform;
+}
+
+/* Legibility vignette — keeps typography razor-sharp */
+.hero__veil{
+  position:absolute;inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 48%,
+      rgba(27,18,11,.62) 0%,
+      rgba(27,18,11,.20) 52%,
+      rgba(27,18,11,.88) 100%),
+    linear-gradient(to top,
+      rgba(27,18,11,.96) 0%,
+      rgba(27,18,11,.10) 42%,
+      rgba(27,18,11,.42) 100%);
+}
+
+.hero__content{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:clamp(1.1rem,2.4vw,1.9rem);
+}
+
+.hero__eyebrow{color:var(--alabaster);opacity:.82}
+
+.hero__title{
+  font-family:var(--font-display);
+  font-weight:300;
+  font-size:clamp(3.4rem,15vw,10.5rem);
+  line-height:.86;
+  letter-spacing:.02em;
+  color:var(--alabaster);
+  text-shadow:0 2px 60px rgba(27,18,11,.6);
+}
+
+.hero__sub{
+  font-family:var(--font-display);
+  font-style:italic;
+  font-weight:300;
+  font-size:clamp(1.05rem,2.2vw,1.6rem);
+  line-height:1.4;
+  letter-spacing:.005em;
+  color:var(--alabaster);
+  opacity:.86;
+  max-width:24ch;
+}
+
+.hero__cta{margin-top:.4rem}
+
+/* Scroll indicator */
+.scroll-ind{
+  position:absolute;
+  left:50%;
+  bottom:clamp(1.4rem,4vh,2.6rem);
+  transform:translateX(-50%);
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.8rem;
+}
+.scroll-ind__line{
+  position:relative;
+  width:1px;height:58px;
+  background:linear-gradient(to bottom,transparent,var(--hairline-strong));
+  overflow:hidden;
+}
+.scroll-ind__line::after{
+  content:'';
+  position:absolute;top:0;left:0;
+  width:1px;height:46%;
+  background:var(--amber);
+  animation:scrollLine 2.6s var(--ease) infinite;
+}
+@keyframes scrollLine{
+  0%{transform:translateY(-110%)}
+  60%,100%{transform:translateY(230%)}
+}
+.scroll-ind__label{
+  font-size:.56rem;
+  font-weight:500;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:var(--ash);
+}
+
+/* --------------------------------------------------------------------------
+   7. STORY / EDITORIAL MANIFESTO
+   -------------------------------------------------------------------------- */
+.story__grid{
+  display:grid;
+  grid-template-columns:55fr 45fr;
+  gap:clamp(2rem,6vw,5.5rem);
+  align-items:center;
+}
+
+.story__media{
+  position:relative;
+  aspect-ratio:4/5;
+  overflow:hidden;
+  background:var(--charcoal);
+}
+.story__media img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transform:scale(1.04);
+  transition:transform 1.8s var(--ease);
+}
+.story__media.is-visible img{transform:scale(1)}
+
+.story__text{
+  display:flex;
+  flex-direction:column;
+  gap:clamp(1.2rem,2.4vw,1.8rem);
+}
+
+.story__stamp{
+  margin-top:clamp(.6rem,2vw,1.4rem);
+  padding-top:1.1rem;
+  border-top:1px solid var(--hairline);
+  font-size:.6rem;
+  font-weight:500;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--ash);
+}
+.story__stamp b{color:var(--alabaster);font-weight:500}
+
+/* --------------------------------------------------------------------------
+   8. OLFACTORY ARCHITECTURE
+   -------------------------------------------------------------------------- */
+.olfactory__head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:1.5rem 3rem;
+  margin-bottom:clamp(2.5rem,5vw,4rem);
+}
+.olfactory__head .eyebrow{display:block;margin-bottom:1.1rem}
+
+.notes{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--hairline);
+  border-bottom:1px solid var(--hairline);
+}
+
+.note{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+  padding:clamp(1.75rem,3.4vw,3rem) clamp(1.25rem,2.6vw,2.5rem);
+  background:transparent;
+  transition:background .6s var(--ease);
+}
+.note + .note{border-left:1px solid var(--hairline)}
+
+/* Amber hairline that grows in on hover */
+.note::before{
+  content:'';
+  position:absolute;top:-1px;left:0;
+  width:100%;height:1px;
+  background:var(--amber);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .7s var(--ease);
+}
+.note:hover{background:var(--charcoal)}
+.note:hover::before{transform:scaleX(1)}
+
+.note__head{
+  display:flex;
+  align-items:baseline;
+  gap:.85rem;
+}
+.note__num{
+  font-family:var(--font-display);
+  font-size:1.5rem;
+  font-weight:300;
+  color:var(--amber);
+  line-height:1;
+}
+.note__stage{
+  font-size:.64rem;
+  font-weight:500;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--alabaster);
+}
+.note__time{
+  font-size:.6rem;
+  font-weight:400;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ash);
+  opacity:.75;
+}
+.note__list{
+  font-family:var(--font-display);
+  font-size:clamp(1.15rem,1.9vw,1.5rem);
+  font-weight:400;
+  line-height:1.35;
+  letter-spacing:.002em;
+  color:var(--alabaster);
+  margin-top:.3rem;
+}
+.note__desc{
+  font-size:.86rem;
+  font-weight:300;
+  line-height:1.75;
+  color:var(--ash);
+  margin-top:auto;
+  padding-top:.6rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. THE CRAFT
+   -------------------------------------------------------------------------- */
+.craft__grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(2rem,6vw,5rem);
+  align-items:center;
+}
+
+.craft__media{
+  position:relative;
+  aspect-ratio:16/11;
+  overflow:hidden;
+  background:var(--charcoal);
+}
+.craft__media img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transform:scale(1.04);
+  transition:transform 1.8s var(--ease);
+}
+.craft__media.is-visible img{transform:scale(1)}
+
+.craft__text{display:flex;flex-direction:column;gap:clamp(1.2rem,2.4vw,1.8rem)}
+
+.pillars{margin-top:.5rem}
+.pillar{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:1.25rem;
+  padding:1.5rem 0;
+  border-top:1px solid var(--hairline);
+}
+.pillar:last-child{border-bottom:1px solid var(--hairline)}
+.pillar__num{
+  font-family:var(--font-display);
+  font-size:.95rem;
+  font-weight:400;
+  color:var(--amber);
+  letter-spacing:.1em;
+  padding-top:.15rem;
+}
+.pillar__title{
+  font-family:var(--font-ui);
+  font-size:.72rem;
+  font-weight:500;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--alabaster);
+  line-height:1.4;
+  margin-bottom:.55rem;
+}
+.pillar__text{
+  font-size:.87rem;
+  font-weight:300;
+  line-height:1.75;
+  color:var(--ash);
+  max-width:42ch;
+}
+
+/* --------------------------------------------------------------------------
+   10. PURCHASE / ALLOCATION
+   -------------------------------------------------------------------------- */
+.acquire__card{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border:1px solid var(--hairline);
+  background:var(--charcoal);
+  overflow:hidden;
+}
+
+.acquire__media{
+  position:relative;
+  overflow:hidden;
+  background:#1B120B;
+  min-height:100%;
+}
+.acquire__media img{
+  width:100%;height:100%;
+  min-height:420px;
+  object-fit:cover;
+  transform:scale(1.03);
+  transition:transform 1.6s var(--ease);
+}
+.acquire__card.is-visible .acquire__media img{transform:scale(1)}
+
+.acquire__panel{
+  display:flex;
+  flex-direction:column;
+  gap:1.35rem;
+  padding:clamp(1.75rem,4vw,3.5rem);
+}
+
+.acquire__stock{
+  display:inline-flex;
+  align-items:center;
+  gap:.55rem;
+  color:var(--alabaster);
+}
+.acquire__dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--amber);
+  box-shadow:0 0 0 3px rgba(217,107,39,.18);
+}
+
+.acquire__title{
+  font-family:var(--font-display);
+  font-weight:300;
+  font-size:clamp(1.75rem,3.4vw,2.6rem);
+  line-height:1.12;
+  letter-spacing:-.02em;
+}
+.acquire__title em{font-style:italic;color:var(--ash)}
+
+.acquire__sub{
+  font-size:.86rem;
+  font-weight:300;
+  line-height:1.75;
+  color:var(--ash);
+  max-width:42ch;
+}
+
+/* Volume selector */
+.variant{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:.7rem;
+  margin-top:.35rem;
+}
+.variant__opt{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:.2rem;
+  padding:.95rem 1.05rem;
+  border:1px solid var(--hairline);
+  border-radius:2px;
+  text-align:left;
+  transition:border-color .45s var(--ease),background .45s var(--ease);
+  -webkit-tap-highlight-color:transparent;
+}
+.variant__opt:hover{border-color:var(--hairline-strong);background:rgba(245,240,235,.03)}
+.variant__opt.is-active{
+  border-color:var(--amber);
+  background:rgba(217,107,39,.07);
+}
+.variant__size{
+  font-size:.72rem;
+  font-weight:500;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--alabaster);
+}
+.variant__meta{
+  font-size:.62rem;
+  font-weight:300;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--ash);
+}
+.variant__price{
+  margin-top:.35rem;
+  font-family:var(--font-display);
+  font-size:1.05rem;
+  font-weight:400;
+  color:var(--alabaster);
+}
+.variant__opt.is-active .variant__price{color:var(--amber)}
+
+.acquire__assure{
+  font-size:.72rem;
+  font-weight:300;
+  line-height:1.8;
+  color:var(--ash);
+  padding-top:1.1rem;
+  border-top:1px solid var(--hairline);
+}
+
+/* --------------------------------------------------------------------------
+   11. FOOTER
+   -------------------------------------------------------------------------- */
+.footer{
+  border-top:1px solid var(--hairline);
+  padding-block:clamp(2rem,4vw,2.75rem);
+}
+.footer__inner{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem 2rem;
+}
+.footer__brand{
+  font-family:var(--font-display);
+  font-size:.92rem;
+  font-weight:500;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  color:var(--alabaster);
+}
+.footer__meta,
+.footer__copy{
+  font-size:.6rem;
+  font-weight:400;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ash);
+}
+.footer__links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1.5rem;
+}
+.footer__links a{
+  font-size:.6rem;
+  font-weight:400;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ash);
+  transition:color .4s var(--ease);
+}
+.footer__links a:hover{color:var(--alabaster)}
+
+/* --------------------------------------------------------------------------
+   12. SLIDE-OVER CART DRAWER
+   -------------------------------------------------------------------------- */
+.overlay{
+  position:fixed;inset:0;z-index:190;
+  background:rgba(27,18,11,.62);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+  opacity:0;visibility:hidden;
+  transition:opacity .5s var(--ease),visibility 0s linear .5s;
+}
+.overlay.is-open{opacity:1;visibility:visible;transition:opacity .5s var(--ease),visibility 0s}
+
+.drawer{
+  position:fixed;
+  top:0;right:0;bottom:0;
+  z-index:200;
+  width:min(430px,100%);
+  display:flex;
+  flex-direction:column;
+  background:var(--charcoal);
+  border-left:1px solid var(--hairline);
+  transform:translateX(102%);
+  visibility:hidden;
+  transition:transform .65s var(--ease),visibility 0s linear .65s;
+}
+.drawer.is-open{
+  transform:none;
+  visibility:visible;
+  transition:transform .65s var(--ease),visibility 0s;
+}
+
+.drawer__head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:1.5rem 1.6rem;
+  border-bottom:1px solid var(--hairline);
+}
+.drawer__close{
+  width:34px;height:34px;
+  display:grid;place-items:center;
+  border:1px solid var(--hairline);
+  border-radius:2px;
+  color:var(--ash);
+  transition:color .4s,border-color .4s;
+}
+.drawer__close:hover{color:var(--alabaster);border-color:var(--hairline-strong)}
+
+.drawer__body{
+  flex:1;
+  overflow-y:auto;
+  padding:1.6rem;
+  display:flex;
+  flex-direction:column;
+  gap:1.4rem;
+}
+.drawer__empty{
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:1.15rem;
+  color:var(--ash);
+}
+
+.line{
+  display:flex;
+  justify-content:space-between;
+  gap:1rem;
+  padding-bottom:1.4rem;
+  border-bottom:1px solid var(--hairline);
+}
+.line__name{
+  font-family:var(--font-display);
+  font-size:1.08rem;
+  font-weight:400;
+  line-height:1.3;
+  color:var(--alabaster);
+}
+.line__meta{
+  font-size:.6rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ash);
+  margin-top:.3rem;
+}
+.line__qty{
+  display:inline-flex;
+  align-items:center;
+  gap:.9rem;
+  margin-top:.85rem;
+  border:1px solid var(--hairline);
+  border-radius:2px;
+  padding:.3rem .55rem;
+  font-size:.74rem;
+}
+.line__qty button{
+  color:var(--ash);
+  font-size:.9rem;
+  line-height:1;
+  padding:.15rem .3rem;
+  transition:color .3s;
+}
+.line__qty button:hover{color:var(--amber)}
+.line__right{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:.8rem;
+}
+.line__price{font-size:.82rem;font-weight:400;color:var(--alabaster);white-space:nowrap}
+.line__remove{
+  font-size:.58rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ash);
+  border-bottom:1px solid transparent;
+  transition:color .3s,border-color .3s;
+}
+.line__remove:hover{color:var(--amber);border-color:var(--amber)}
+
+.drawer__foot{
+  padding:1.5rem 1.6rem calc(1.5rem + env(safe-area-inset-bottom));
+  border-top:1px solid var(--hairline);
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+}
+.drawer__row{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  font-size:.66rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--ash);
+}
+.drawer__row span:last-child{
+  font-family:var(--font-display);
+  font-size:1.35rem;
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--alabaster);
+}
+.drawer__note{
+  font-size:.68rem;
+  font-weight:300;
+  line-height:1.7;
+  color:var(--ash);
+}
+
+/* --------------------------------------------------------------------------
+   13. SCROLL REVEAL
+   -------------------------------------------------------------------------- */
+[data-reveal]{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity 1.05s var(--ease),transform 1.05s var(--ease);
+  transition-delay:var(--d,0s);
+}
+[data-reveal].is-visible{opacity:1;transform:none}
+
+/* --------------------------------------------------------------------------
+   14. RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width:1024px){
+  .story__grid{grid-template-columns:1fr;gap:2.5rem}
+  .story__media{aspect-ratio:4/5;max-width:640px;margin-inline:auto;width:100%}
+  .story__text{max-width:620px;margin-inline:auto;width:100%}
+
+  .craft__grid{grid-template-columns:1fr;gap:2.5rem}
+  .craft__media{max-width:680px;margin-inline:auto;width:100%}
+
+  .acquire__card{grid-template-columns:1fr}
+  .acquire__media img{min-height:0;aspect-ratio:4/5;height:auto}
+}
+
+@media (max-width:860px){
+  :root{--nav-h:64px}
+  .nav__inner{grid-template-columns:1fr auto}
+  .nav__links{display:none}
+
+  .notes{grid-template-columns:1fr}
+  .note + .note{border-left:0;border-top:1px solid var(--hairline)}
+  .note::before{display:none}
+  .note{padding-inline:0}
+  .note:hover{background:transparent}
+
+  .footer__inner{justify-content:flex-start;gap:1.1rem 1.75rem}
+}
+
+@media (max-width:560px){
+  .hero{min-height:100svh;padding-bottom:5.5rem}
+  .hero__media img{object-position:center 50%}
+  .hero__sub{max-width:22ch}
+  .hero__cta .btn{width:100%;max-width:320px}
+
+  .variant{grid-template-columns:1fr}
+  .acquire__card{border-left:0;border-right:0}
+  .acquire__panel{padding-inline:1.35rem}
+
+  .footer__links{gap:1.1rem}
+}
+
+/* --------------------------------------------------------------------------
+   15. ACCESSIBILITY — REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  [data-reveal]{opacity:1;transform:none}
+  .story__media img,
+  .craft__media img,
+  .acquire__media img{transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Film grain texture -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ==========================================================================
+     NAVIGATION
+     ========================================================================== -->
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="#top" class="nav__brand" aria-label="BASSALT — home">BASSALT</a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a class="nav__link" href="#story">Story</a>
+      <a class="nav__link" href="#olfactory">Olfactory</a>
+      <a class="nav__link" href="#craft">Craft</a>
+    </nav>
+
+    <a href="#acquire" class="btn btn--nav nav__cta">Acquire — $165</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ========================================================================
+       1. HERO
+       ======================================================================== -->
+  <section class="hero" aria-label="BASSALT N°3 — Eau de Parfum">
+    <div class="hero__media">
+      <img
+        src="Render-perfume-3D.jpg"
+        alt="BASSALT N°3 bottle balanced upright on stacked volcanic stones above calm twilight water, against a burnt-orange sunset sky"
+        data-parallax="0.16"
+        fetchpriority="high"
+        decoding="async" />
+    </div>
+    <div class="hero__veil" aria-hidden="true"></div>
+
+    <div class="wrap hero__content">
+      <p class="eyebrow hero__eyebrow" data-reveal style="--d:.15s">N°3 — Eau de Parfum · 50ml</p>
+      <h1 class="hero__title" data-reveal style="--d:.3s">BASSALT</h1>
+      <p class="hero__sub" data-reveal style="--d:.45s">Forged in volcanic stone. Tempered by coastal dusk.</p>
+      <div class="hero__cta" data-reveal style="--d:.6s">
+        <a href="#acquire" class="btn">Explore N°3 — $165</a>
+      </div>
+    </div>
+
+    <a href="#story" class="scroll-ind" aria-label="Scroll to the story">
+      <span class="scroll-ind__line" aria-hidden="true"></span>
+      <span class="scroll-ind__label">Scroll</span>
+    </a>
+  </section>
+
+  <!-- ========================================================================
+       2. THE STORY / EDITORIAL MANIFESTO
+       ======================================================================== -->
+  <section class="section story" id="story">
+    <div class="wrap story__grid">
+
+      <div class="story__media" data-reveal>
+        <img
+          src="Perfum-3D-CGI.jpg"
+          alt="BASSALT N°3 bottle wedged diagonally between two dark rugged basalt rock faces with an orange horizon glow behind"
+          loading="lazy"
+          decoding="async" />
+      </div>
+
+      <div class="story__text">
+        <p class="eyebrow" data-reveal><span class="idx">01</span> / The Origin</p>
+
+        <h2 class="h2" data-reveal style="--d:.08s"><em>Elemental stillness.</em></h2>
+
+        <p class="copy" data-reveal style="--d:.16s">
+          Inspired by wet basalt cliffs meeting a warm horizon, <strong>BASSALT N°3</strong>
+          captures the tension between raw mineral earth and lingering amber heat.
+          Formulated for men who gravitate toward quiet authority over loud projection.
+        </p>
+
+        <p class="story__stamp" data-reveal style="--d:.24s">
+          <b>Batch 001</b> · Small-Batch Maceration
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. OLFACTORY ARCHITECTURE
+       ======================================================================== -->
+  <section class="section olfactory" id="olfactory">
+    <div class="wrap">
+
+      <div class="olfactory__head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="idx">02</span> / Olfactory Architecture</p>
+          <h2 class="h2" data-reveal style="--d:.08s">Mineral. Smoke. Warm Amber.</h2>
+        </div>
+      </div>
+
+      <div class="notes">
+
+        <!-- Column I -->
+        <article class="note" data-reveal>
+          <div class="note__head">
+            <span class="note__num" aria-hidden="true">I</span>
+            <span class="note__stage">Top Notes</span>
+          </div>
+          <span class="note__time">00 – 15 min</span>
+          <p class="note__list">Crushed Bergamot · Black Pepper · Sea Salt Mist</p>
+          <p class="note__desc">Crisp coastal air breaking over sun-warmed volcanic rock.</p>
+        </article>
+
+        <!-- Column II -->
+        <article class="note" data-reveal style="--d:.1s">
+          <div class="note__head">
+            <span class="note__num" aria-hidden="true">II</span>
+            <span class="note__stage">Heart Notes</span>
+          </div>
+          <span class="note__time">15 min – 4 hrs</span>
+          <p class="note__list">Wet Basalt Accord · Wild Coastal Grass · Smoked Vetiver</p>
+          <p class="note__desc">Dry, earthy minerality anchored by wild cliffside botanicals.</p>
+        </article>
+
+        <!-- Column III -->
+        <article class="note" data-reveal style="--d:.2s">
+          <div class="note__head">
+            <span class="note__num" aria-hidden="true">III</span>
+            <span class="note__stage">Base Notes</span>
+          </div>
+          <span class="note__time">4 – 12+ hrs</span>
+          <p class="note__list">Warm Ambergris · Charred Cedarwood · Dark Labdanum</p>
+          <p class="note__desc">A resonant, skin-close trail of resinous dusk heat.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. THE CRAFT & FORMULATION
+       ======================================================================== -->
+  <section class="section craft" id="craft">
+    <div class="wrap craft__grid">
+
+      <div class="craft__media" data-reveal>
+        <img
+          src="CGI-Perfume.jpg"
+          alt="Horizontal reflection shot of the BASSALT N°3 bottle resting on a glossy amber-lit surface with subtle motion blur"
+          loading="lazy"
+          decoding="async" />
+      </div>
+
+      <div class="craft__text">
+        <p class="eyebrow" data-reveal><span class="idx">03</span> / The Craft</p>
+        <h2 class="h2" data-reveal style="--d:.08s">Weight, concentration,<br />and restraint.</h2>
+
+        <div class="pillars">
+
+          <div class="pillar" data-reveal style="--d:.14s">
+            <span class="pillar__num" aria-hidden="true">i</span>
+            <div>
+              <h3 class="pillar__title">22% Extrait-Grade Concentration</h3>
+              <p class="pillar__text">Formulated for 10+ hours of close-to-skin longevity without synthetic sharpness.</p>
+            </div>
+          </div>
+
+          <div class="pillar" data-reveal style="--d:.2s">
+            <span class="pillar__num" aria-hidden="true">ii</span>
+            <div>
+              <h3 class="pillar__title">Architectural Vessel</h3>
+              <p class="pillar__text">Heavyweight flint glass bottle finished with a tactile paper label and a weighted brushed-metal cap.</p>
+            </div>
+          </div>
+
+          <div class="pillar" data-reveal style="--d:.26s">
+            <span class="pillar__num" aria-hidden="true">iii</span>
+            <div>
+              <h3 class="pillar__title">6-Week Maceration</h3>
+              <p class="pillar__text">Rested in small batches prior to bottling for a seamless transition from mineral top to amber dry-down.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. PURCHASE / ALLOCATION
+       ======================================================================== -->
+  <section class="section acquire" id="acquire">
+    <div class="wrap">
+      <div class="acquire__card" data-reveal>
+
+        <div class="acquire__media">
+          <img
+            src="Perfume-CGI-3D.jpg"
+            alt="BASSALT N°3 bottle perched on a mossy volcanic rock peak against a warm golden-orange gradient sky"
+            loading="lazy"
+            decoding="async" />
+        </div>
+
+        <div class="acquire__panel">
+
+          <p class="eyebrow acquire__stock">
+            <span class="acquire__dot" aria-hidden="true"></span>
+            First Allocation · In Stock
+          </p>
+
+          <h2 class="acquire__title">BASSALT N°3 —<br /><em>Eau de Parfum</em></h2>
+
+          <p class="acquire__sub">
+            A raw, architectural composition in 22% extrait concentration.
+            Bottled in small batches, rested six weeks, released once.
+          </p>
+
+          <!-- Volume selector -->
+          <div class="variant" role="radiogroup" aria-label="Select volume">
+            <button
+              type="button"
+              class="variant__opt is-active"
+              role="radio"
+              aria-checked="true"
+              data-variant="50ml"
+              data-price="165">
+              <span class="variant__size">50 ml</span>
+              <span class="variant__meta">1.7 fl. oz.</span>
+              <span class="variant__price">$165</span>
+            </button>
+
+            <button
+              type="button"
+              class="variant__opt"
+              role="radio"
+              aria-checked="false"
+              data-variant="2ml"
+              data-price="18">
+              <span class="variant__size">2 ml</span>
+              <span class="variant__meta">Discovery Vial</span>
+              <span class="variant__price">$18</span>
+            </button>
+          </div>
+
+          <button type="button" class="btn btn--amber btn--full" id="addToBag">
+            Add to Bag — $165
+          </button>
+
+          <p class="acquire__assure">
+            Complimentary 2ml discovery sample included with every 50ml bottle—test on skin
+            before breaking the seal. Free express shipping.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==========================================================================
+     FOOTER
+     ========================================================================== -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <span class="footer__brand">BASSALT</span>
+    <span class="footer__meta">N°3 Eau de Parfum</span>
+
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#">Ingredients</a>
+      <a href="#">Shipping &amp; Returns</a>
+      <a href="#">Contact</a>
+    </nav>
+
+    <span class="footer__copy">© 2026 BASSALT — All rights reserved</span>
+  </div>
+</footer>
+
+<!-- ==========================================================================
+     CART DRAWER
+     ========================================================================== -->
+<div class="overlay" id="overlay" hidden></div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer__head">
+    <span class="eyebrow" id="drawerTitle">Your Bag</span>
+    <button type="button" class="drawer__close" id="drawerClose" aria-label="Close bag">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M1 1L11 11M11 1L1 11" stroke="currentColor" stroke-width="1.2" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="drawer__body" id="drawerBody">
+    <p class="drawer__empty" id="drawerEmpty">Your bag is empty.</p>
+  </div>
+
+  <div class="drawer__foot">
+    <div class="drawer__row">
+      <span>Subtotal</span>
+      <span id="drawerSubtotal">$0</span>
+    </div>
+    <p class="drawer__note">
+      Complimentary 2ml discovery sample with every 50ml bottle. Free express shipping.
+    </p>
+    <button type="button" class="btn btn--amber btn--full" id="checkoutBtn">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<!-- ==========================================================================
+     SCRIPTS
+     ========================================================================== -->
+<script>
+(function () {
+  'use strict';
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ------------------------------------------------------------------------
+     1. NAV — solidify background once the page scrolls
+     ------------------------------------------------------------------------ */
+  const nav = document.getElementById('nav');
+  const onNavScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 40);
+  onNavScroll();
+  window.addEventListener('scroll', onNavScroll, { passive: true });
+
+  /* ------------------------------------------------------------------------
+     2. SCROLL REVEALS — IntersectionObserver fade-up
+     ------------------------------------------------------------------------ */
+  const revealEls = document.querySelectorAll('[data-reveal]');
+
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    revealEls.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  /* ------------------------------------------------------------------------
+     3. SUBTLE PARALLAX — rAF-throttled, disabled for reduced motion
+     ------------------------------------------------------------------------ */
+  const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+  let ticking = false;
+
+  function updateParallax() {
+    const vh = window.innerHeight;
+
+    parallaxEls.forEach((el) => {
+      const speed = parseFloat(el.dataset.parallax) || 0.15;
+      const holder = el.parentElement;
+      const rect = holder.getBoundingClientRect();
+
+      // Skip off-screen elements for performance
+      if (rect.bottom < -240 || rect.top > vh + 240) return;
+
+      // -1 (below viewport centre) → +1 (above viewport centre)
+      const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+      const offset = -progress * speed * 220;
+
+      el.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+    });
+
+    ticking = false;
+  }
+
+  function requestParallax() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateParallax);
+    }
+  }
+
+  if (!reduceMotion && parallaxEls.length) {
+    updateParallax();
+    window.addEventListener('scroll', requestParallax, { passive: true });
+    window.addEventListener('resize', requestParallax, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------------
+     4. PRODUCT CATALOGUE + CART STATE
+     ------------------------------------------------------------------------ */
+  const PRODUCTS = {
+    '50ml': { name: 'BASSALT N°3 — Eau de Parfum', meta: '50 ml / 1.7 fl. oz.', price: 165 },
+    '2ml':  { name: 'BASSALT N°3 — Discovery Vial', meta: '2 ml / 0.07 fl. oz.', price: 18 }
+  };
+
+  const cart = new Map(); // variant key -> quantity
+
+  /* --- DOM references --- */
+  const variantButtons = document.querySelectorAll('.variant__opt');
+  const addToBagBtn    = document.getElementById('addToBag');
+  const drawer         = document.getElementById('drawer');
+  const overlay        = document.getElementById('overlay');
+  const drawerBody     = document.getElementById('drawerBody');
+  const drawerSubtotal = document.getElementById('drawerSubtotal');
+  const drawerClose    = document.getElementById('drawerClose');
+  const checkoutBtn    = document.getElementById('checkoutBtn');
+
+  let activeVariant = '50ml';
+  let lastFocused = null;
+
+  /* ------------------------------------------------------------------------
+     5. VOLUME SELECTOR — updates price + CTA label
+     ------------------------------------------------------------------------ */
+  function selectVariant(key) {
+    activeVariant = key;
+
+    variantButtons.forEach((btn) => {
+      const isActive = btn.dataset.variant === key;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-checked', String(isActive));
+    });
+
+    const price = PRODUCTS[key].price;
+    addToBagBtn.textContent = `Add to Bag — $${price}`;
+  }
+
+  variantButtons.forEach((btn) => {
+    btn.addEventListener('click', () => selectVariant(btn.dataset.variant));
+  });
+
+  /* ------------------------------------------------------------------------
+     6. DRAWER OPEN / CLOSE
+     ------------------------------------------------------------------------ */
+  function openDrawer() {
+    lastFocused = document.activeElement;
+    overlay.hidden = false;
+
+    // Force a reflow so the transition runs from the hidden state
+    void overlay.offsetWidth;
+
+    overlay.classList.add('is-open');
+    drawer.classList.add('is-open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    drawerClose.focus({ preventScroll: true });
+  }
+
+  function closeDrawer() {
+    overlay.classList.remove('is-open');
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+
+    window.setTimeout(() => {
+      if (!drawer.classList.contains('is-open')) overlay.hidden = true;
+    }, 520);
+
+    if (lastFocused && typeof lastFocused.focus === 'function') {
+      lastFocused.focus({ preventScroll: true });
+    }
+  }
+
+  overlay.addEventListener('click', closeDrawer);
+  drawerClose.addEventListener('click', closeDrawer);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+  });
+
+  /* ------------------------------------------------------------------------
+     7. CART RENDERING
+     ------------------------------------------------------------------------ */
+  function renderCart() {
+    let subtotal = 0;
+    let markup = '';
+
+    cart.forEach((qty, key) => {
+      const product = PRODUCTS[key];
+      if (!product || qty < 1) return;
+
+      const lineTotal = product.price * qty;
+      subtotal += lineTotal;
+
+      markup += `
+        <div class="line">
+          <div class="line__info">
+            <p class="line__name">${product.name}</p>
+            <p class="line__meta">${product.meta}</p>
+            <div class="line__qty">
+              <button type="button" data-act="dec" data-key="${key}" aria-label="Decrease quantity">−</button>
+              <span>${qty}</span>
+              <button type="button" data-act="inc" data-key="${key}" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <div class="line__right">
+            <span class="line__price">$${lineTotal}</span>
+            <button type="button" class="line__remove" data-act="remove" data-key="${key}">Remove</button>
+          </div>
+        </div>`;
+    });
+
+    drawerBody.innerHTML = markup || '<p class="drawer__empty">Your bag is empty.</p>';
+    drawerSubtotal.textContent = `$${subtotal}`;
+  }
+
+  /* Delegate quantity / remove interactions */
+  drawerBody.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-act]');
+    if (!trigger) return;
+
+    const { act, key } = trigger.dataset;
+    const current = cart.get(key) || 0;
+
+    if (act === 'inc')      cart.set(key, current + 1);
+    if (act === 'dec')      cart.set(key, Math.max(1, current - 1));
+    if (act === 'remove')   cart.delete(key);
+
+    renderCart();
+  });
+
+  /* ------------------------------------------------------------------------
+     8. ADD TO BAG
+     ------------------------------------------------------------------------ */
+  addToBagBtn.addEventListener('click', () => {
+    cart.set(activeVariant, (cart.get(activeVariant) || 0) + 1);
+    renderCart();
+    openDrawer();
+  });
+
+  checkoutBtn.addEventListener('click', () => {
+    const total = Array.from(cart.entries())
+      .reduce((sum, [key, qty]) => sum + PRODUCTS[key].price * qty, 0);
+
+    if (!total) {
+      // Nudge the empty state rather than dead-ending
+      drawerBody.querySelector('.drawer__empty')?.animate(
+        [{ opacity: 0.3 }, { opacity: 1 }],
+        { duration: 500, easing: 'ease-out' }
+      );
+      return;
+    }
+
+    checkoutBtn.textContent = 'Allocation Reserved ✓';
+    window.setTimeout(() => {
+      checkoutBtn.textContent = 'Proceed to Checkout';
+    }, 2200);
+  });
+
+  /* ------------------------------------------------------------------------
+     9. SMOOTH SCROLL — respects reduced-motion preference
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const targetId = link.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+
+      const target = document.querySelector(targetId);
+      if (!target) return;
+
+      e.preventDefault();
+      target.scrollIntoView({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    });
+  });
+
+})();
+</script>
+
+</body>
+</html>
