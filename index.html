@@ -260,45 +260,23 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
   padding-bottom:clamp(4rem,10vh,6rem);
 }
 
-/* Media layer */
+/* Oversized media layer gives the parallax headroom */
 .hero__media{
   position:absolute;
-  inset:0;
-  overflow:hidden;
-  background:var(--obsidian); /* Fills any gaps with dark brown */
-}
-
-/* Blurred background layer to fill empty space elegantly */
-.hero__bg{
-  position:absolute;
-  inset:-10%; /* Stretches beyond edges to prevent blurry borders */
-  background-size:cover;
-  background-position:center 45%;
-  filter:blur(40px) brightness(0.6) saturate(1.2);
-  z-index:0;
+  inset:-12% 0;
   will-change:transform;
 }
-
-/* Main image using 'contain' so the bottle is never cropped */
 .hero__media img{
-  position:relative;
-  z-index:1;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  object-position:center center;
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center 45%;
   will-change:transform;
-  
-  /* THIS CREATES THE SEAMLESS DISSOLVE EFFECT */
-  -webkit-mask-image: radial-gradient(ellipse at center, black 55%, transparent 95%);
-  mask-image: radial-gradient(ellipse at center, black 55%, transparent 95%);
 }
 
 /* Legibility vignette — keeps typography razor-sharp */
 .hero__veil{
   position:absolute;inset:0;
   pointer-events:none;
-  z-index:2;
   background:
     radial-gradient(ellipse 85% 65% at 50% 48%,
       rgba(27,18,11,.62) 0%,
@@ -312,7 +290,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 
 .hero__content{
   position:relative;
-  z-index:3;
+  z-index:1;
   text-align:center;
   display:flex;
   flex-direction:column;
@@ -325,11 +303,11 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .hero__title{
   font-family:var(--font-display);
   font-weight:300;
-  font-size:clamp(3rem,13vw,10.5rem);
+  font-size:clamp(3.4rem,15vw,10.5rem);
   line-height:.86;
   letter-spacing:.02em;
   color:var(--alabaster);
-  text-shadow:0 10px 40px rgba(0,0,0,0.8);
+  text-shadow:0 2px 60px rgba(27,18,11,.6);
 }
 
 .hero__sub{
@@ -352,7 +330,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
   left:50%;
   bottom:clamp(1.4rem,4vh,2.6rem);
   transform:translateX(-50%);
-  z-index:3;
+  z-index:1;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -931,6 +909,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 
 @media (max-width:560px){
   .hero{min-height:100svh;padding-bottom:5.5rem}
+  .hero__media img{object-position:center 50%}
   .hero__sub{max-width:22ch}
   .hero__cta .btn{width:100%;max-width:320px}
 
@@ -988,12 +967,10 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
        ======================================================================== -->
   <section class="hero" aria-label="BASSALT N°3 — Eau de Parfum">
     <div class="hero__media">
-      <!-- Blurred background layer -->
-      <div class="hero__bg" style="background-image: url('assets/Render-perfume-3D.jpg');" data-parallax="0.16" aria-hidden="true"></div>
-      
       <img
-        src="assets/Render-perfume-3D.jpg"
+        src="Render-perfume-3D.jpg"
         alt="BASSALT N°3 bottle balanced upright on stacked volcanic stones above calm twilight water, against a burnt-orange sunset sky"
+        data-parallax="0.16"
         fetchpriority="high"
         decoding="async" />
     </div>
@@ -1022,7 +999,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 
       <div class="story__media" data-reveal>
         <img
-          src="assets/Perfum-3D-CGI.jpg"
+          src="Perfum-3D-CGI.jpg"
           alt="BASSALT N°3 bottle wedged diagonally between two dark rugged basalt rock faces with an orange horizon glow behind"
           loading="lazy"
           decoding="async" />
@@ -1107,7 +1084,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 
       <div class="craft__media" data-reveal>
         <img
-         src="assets/CGI-Perfume.jpg"
+          src="CGI-Perfume.jpg"
           alt="Horizontal reflection shot of the BASSALT N°3 bottle resting on a glossy amber-lit surface with subtle motion blur"
           loading="lazy"
           decoding="async" />
@@ -1158,7 +1135,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 
         <div class="acquire__media">
           <img
-            src="assets/Perfume-CGI-3D.jpg"
+            src="Perfume-CGI-3D.jpg"
             alt="BASSALT N°3 bottle perched on a mossy volcanic rock peak against a warm golden-orange gradient sky"
             loading="lazy"
             decoding="async" />
