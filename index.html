@@ -287,8 +287,11 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
   height:100%;
   object-fit:contain;
   object-position:center center;
-  filter:drop-shadow(0 20px 50px rgba(0,0,0,0.6)); /* Blends image into background */
   will-change:transform;
+  
+  /* THIS CREATES THE SEAMLESS DISSOLVE EFFECT */
+  -webkit-mask-image: radial-gradient(ellipse at center, black 55%, transparent 95%);
+  mask-image: radial-gradient(ellipse at center, black 55%, transparent 95%);
 }
 
 /* Legibility vignette — keeps typography razor-sharp */
@@ -928,7 +931,6 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 
 @media (max-width:560px){
   .hero{min-height:100svh;padding-bottom:5.5rem}
-  /* Note: We removed the object-position override here since 'contain' handles it */
   .hero__sub{max-width:22ch}
   .hero__cta .btn{width:100%;max-width:320px}
 
